@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Slideshow 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* GLOBAL */
+*{margin:0; padding:0; box-sizing:border-box;}
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#ff9eb5,#ffc0cb);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+}
+
+/* FLOATING HEARTS */
+#hearts-container{
+  position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none;
+}
+.floating-heart{
+  position:absolute; bottom:-20px; color:#ff4d6d; animation:floatUp linear infinite; opacity:0.8;
+}
+@keyframes floatUp{0%{transform:translateY(0) scale(1); opacity:1;}100%{transform:translateY(-110vh) scale(1.6); opacity:0;}}
+
+/* WRAPPER & CARD */
+.wrapper{width:100%; display:flex; justify-content:center; position:relative; z-index:2;}
+.card{background:white; padding:30px; width:90%; max-width:420px; border-radius:20px; text-align:center; box-shadow:0 15px 40px rgba(0,0,0,0.2);}
+.hidden{display:none;}
+button{background:#ff4d6d; border:none; padding:10px 18px; border-radius:25px; color:white; cursor:pointer; margin:5px; transition:0.3s;}
+button:hover{background:#e6395a; transform:scale(1.05);}
+hr{margin:20px 0; border:none; height:1px; background:#f1c0c8;}
+h1,h3{color:#d6336c; margin-bottom:15px;}
+p{font-size:14px; margin-bottom:15px; color:#444;}
+
+/* MEMORY IMAGES */
+.memory-images{display:flex; flex-direction:column; gap:10px;}
+.memory-images img{width:100%; border-radius:15px; box-shadow:0 0 15px rgba(255,20,147,0.7);}
+
+/* FLOWER BOX */
+.flower-scene{perspective:800px;}
+.flower-box{width:100px; height:70px; margin:20px auto; position:relative; transform-style:preserve-3d; cursor:pointer;}
+.lid{width:100%; height:40px; background:#e6395a; border-radius:12px 12px 0 0; position:absolute; top:0; transform-origin:top; transition:transform 0.8s ease;}
+.box-base{width:100%; height:100%; background:#ff4d6d; border-radius:12px; display:flex; justify-content:center; align-items:flex-end; padding-bottom:10px;}
+.flowers{font-size:32px; transform:scale(0); transition:transform 0.5s ease 0.6s;}
+.proposal-text{color:#d6336c; font-weight:600; margin-top:10px;}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div id="hearts-container"></div>
+
+<div class="wrapper">
+
+  <!-- LOCK SCREEN -->
+  <div class="card" id="lockScreen">
+    <h1>Private Message 🔒</h1>
+    <p>Only for my love…</p>
+    <input type="password" id="password" placeholder="Enter our secret word">
+    <button onclick="checkPassword()">Unlock 💕</button>
+  </div>
+
+  <!-- SLIDES -->
+  <div class="card hidden" id="slidesContainer">
+
+    <!-- Slide 1: Open My Heart -->
+    <div class="slide" id="slideHeart">
+      <h1>Open My Heart 💌</h1>
+      <button id="heartBtn" onclick="nextHeartStep()">Click to Reveal</button>
+      <div id="heartStep1" class="hidden romantic-text">My love, every day with you feels like a dream I never want to wake up from.</div>
+      <div id="heartStep2" class="hidden romantic-text">You are my peace, my happiness, and my forever choice.</div>
+      <div id="heartStep3" class="hidden romantic-text">
+        No matter where life takes us, I will always choose you. In every lifetime — it will always be you. 💖
+        <button onclick="goToSlide('slideMemories')">Next ➡️</button>
+      </div>
+    </div>
+
+    <!-- Slide 2: Memories -->
+    <div class="slide hidden" id="slideMemories">
+      <h1>Our Memories 📸</h1>
+      <div class="memory-images">
+        <img src="https://drive.google.com/uc?export=view&id=1DXGnBmI7gxWtmdpAiHWxAwfCZ6Jie3og" alt="Memory 1">
+        <img src="https://drive.google.com/uc?export=view&id=17dRG-oPgqVY1qovJrCs6VqevQPL7CW79" alt="Memory 2">
+        <img src="https://drive.google.com/uc?export=view&id=19pMcXwLw5zwkUmiWM47bXGjvJazdWot" alt="Memory 3">
+      </div>
+      <button onclick="goToSlide('slideBouquet')">Next ➡️</button>
+    </div>
+
+    <!-- Slide 3: Bouquet -->
+    <div class="slide hidden" id="slideBouquet">
+      <h1>A Little Surprise 💐</h1>
+      <div class="flower-scene">
+        <div class="flower-box" onclick="openBouquet()">
+          <div class="lid" id="flowerLid"></div>
+          <div class="box-base">
+            <div class="flowers" id="flowers">💐</div>
+          </div>
+        </div>
+      </div>
+      <div id="bouquetMessage" class="hidden proposal-text">I got this bouquet just for you 💖</div>
+      <button onclick="goToSlide('slideQuiz')">Next ➡️</button>
+    </div>
+
+    <!-- Slide 4: Mini Quiz -->
+    <div class="slide hidden" id="slideQuiz">
+      <h1>Mini Love Quiz 🎮</h1>
+      <p>Who loves you the most?</p>
+      <button id="meBtn" onclick="correctAnswer()">Me 💕</button>
+      <button id="someoneBtn" onclick="wrongAnswer()">Someone else 😜</button>
+      <div id="quizResponse"></div>
+      <button id="quizNextBtn" class="hidden" onclick="goToSlide('slideFinal')">Next ➡️</button>
+    </div>
+
+    <!-- Slide 5: Final Message -->
+    <div class="slide hidden" id="slideFinal">
+      <h1>💖 Final Message 💖</h1>
+      <p>I always love you always in all of your ways kahit kupal ka love 💕</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// PASSWORD
+const correctPassword = "forever";
+function checkPassword(){
+  const input = document.getElementById("password").value;
+  if(input === correctPassword){
+    document.getElementById("lockScreen").classList.add("hidden");
+    document.getElementById("slidesContainer").classList.remove("hidden");
+  } else {
+    alert("Wrong password 💔 Try again.");
+  }
+}
+
+// FLOATING HEARTS
+const heartsContainer = document.getElementById("hearts-container");
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  heart.style.animationDuration = (4 + Math.random()*4) + "s";
+  heartsContainer.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,500);
+
+// MULTI-STEP HEART MESSAGE
+let heartClickCount = 0;
+function nextHeartStep(){
+  heartClickCount++;
+  if(heartClickCount === 1) document.getElementById("heartStep1").classList.remove("hidden");
+  else if(heartClickCount === 2) document.getElementById("heartStep2").classList.remove("hidden");
+  else if(heartClickCount === 3) document.getElementById("heartStep3").classList.remove("hidden");
+}
+
+// SLIDE NAVIGATION
+function goToSlide(slideId){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(slideId).classList.remove('hidden');
+}
+
+// BOUQUET
+function openBouquet(){
+  document.getElementById("flowerLid").style.transform = "rotateX(-120deg)";
+  document.getElementById("flowers").style.transform = "scale(1)";
+  document.getElementById("bouquetMessage").classList.remove("hidden");
+}
+
+// MINI QUIZ
+let someoneClicks = 0;
+function correctAnswer(){
+  document.getElementById("quizResponse").innerHTML = "Correct 😌 I love you more than words can explain 💕";
+  document.getElementById("quizNextBtn").classList.remove("hidden");
+}
+function wrongAnswer(){
+  someoneClicks++;
+  const someoneBtn = document.getElementById("someoneBtn");
+  const meBtn = document.getElementById("meBtn");
+  if(someoneClicks === 1){ someoneBtn.style.transform="scale(0.9)"; meBtn.style.transform="scale(1.1)"; }
+  else if(someoneClicks === 2){ someoneBtn.style.transform="scale(0.7)"; meBtn.style.transform="scale(1.2)"; }
+  else{ someoneBtn.remove(); document.getElementById("quizResponse").innerHTML="OMG you broke the button 😱 Only 'Me 💕' remains!"; document.getElementById("quizNextBtn").classList.remove("hidden"); }
+}
+</script>
+
+</body>
+</html>
